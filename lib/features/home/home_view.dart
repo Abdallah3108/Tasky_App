@@ -7,6 +7,7 @@ import 'package:taskyapp2/core/services/preferences_manager.dart';
 import 'package:taskyapp2/core/widgets/custom_svg_picture.dart';
 import 'package:taskyapp2/features/home/components/sliver_task_list_widget.dart';
 
+import '../../core/constants/storage_key.dart';
 import '../../core/utils/app_colors.dart';
 import '../../models/task_model.dart';
 import '../add_task/add_task_view.dart';
@@ -38,7 +39,7 @@ class _HomeViewState extends State<HomeView> {
 
   void _loadUserName() async {
     setState(() {
-      username = PreferencesManager().getString('username');
+      username = PreferencesManager().getString(StorageKey.username);
       userImagePath = PreferencesManager().getString('user_image');
     });
   }

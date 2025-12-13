@@ -5,6 +5,7 @@ import 'package:taskyapp2/core/theme/dark_theme.dart';
 import 'package:taskyapp2/core/theme/light_theme.dart';
 import 'package:taskyapp2/core/theme/theme_controller.dart';
 
+import 'core/constants/storage_key.dart';
 import 'features/navigation/main_screen.dart';
 import 'features/welcome/welcome_screen.dart';
 
@@ -12,7 +13,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await ScreenUtil.ensureScreenSize();
   await PreferencesManager().init();
-  String? username = PreferencesManager().getString('username');
+  String? username = PreferencesManager().getString(StorageKey.username);
   ThemeController().init();
 
   runApp(TaskyApp(username: username));

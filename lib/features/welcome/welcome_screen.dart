@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:taskyapp2/core/constants/storage_key.dart';
 import 'package:taskyapp2/core/services/preferences_manager.dart';
 import 'package:taskyapp2/core/widgets/custom_svg_picture.dart';
 import 'package:taskyapp2/core/widgets/custom_text_form_field.dart';
@@ -96,12 +97,12 @@ class WelcomeScreen extends StatelessWidget {
                     onPressed: () async {
                       if (_formKey.currentState!.validate()) {
                         await PreferencesManager().setString(
-                          'username',
+                          StorageKey.username,
                           nameController.value.text,
                         );
 
                         String? username = PreferencesManager().getString(
-                          'username',
+                          StorageKey.username,
                         );
 
                         Navigator.pushReplacement(

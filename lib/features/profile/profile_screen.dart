@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:taskyapp2/core/constants/storage_key.dart';
 import 'package:taskyapp2/core/services/preferences_manager.dart';
 import 'package:taskyapp2/core/theme/theme_controller.dart';
 import 'package:taskyapp2/core/widgets/custom_svg_picture.dart';
@@ -31,7 +32,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   void _loadData() async {
     setState(() {
-      username = PreferencesManager().getString('username') ?? '';
+      username = PreferencesManager().getString(StorageKey.username) ?? '';
       motivationQuote =
           PreferencesManager().getString('motivationQuote') ??
           'One task at a time. One step closer.';
@@ -181,7 +182,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
               ListTile(
                 onTap: () async {
-                  PreferencesManager().remove('username');
+                  PreferencesManager().remove(StorageKey.username);
                   PreferencesManager().remove('motivationQuote');
                   PreferencesManager().remove('tasks');
 

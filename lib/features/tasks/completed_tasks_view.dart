@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:taskyapp2/widgets/task_list_widget.dart';
 
 import '../../core/services/preferences_manager.dart';
+import '../../core/shared_components/task_list_widget.dart';
 import '../../models/task_model.dart';
 
 class CompletedTasksView extends StatefulWidget {
