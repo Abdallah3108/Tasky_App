@@ -133,7 +133,7 @@ class HomeView extends StatelessWidget {
                       ),
                     ),
                     SliverTaskListWidget(
-                      emptyMessage: 'No Tasks',
+                      emptyMessage: 'No Tasks Found',
                       tasks: value.tasks,
                       onTap: (bool? value, int? index) async {
                         controller.doneTask(value, index);
