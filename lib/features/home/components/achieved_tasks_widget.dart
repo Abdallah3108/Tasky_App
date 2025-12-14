@@ -10,12 +10,12 @@ class AchievedTasksWidget extends StatelessWidget {
   const AchievedTasksWidget({
     super.key,
     required this.totalTask,
-    required this.doneTask,
+    required this.totalDoneTask,
     required this.percentage,
   });
 
   final int totalTask;
-  final int doneTask;
+  final int totalDoneTask;
   final double percentage;
 
   @override
@@ -47,7 +47,7 @@ class AchievedTasksWidget extends StatelessWidget {
                 ).textTheme.labelMedium!.copyWith(fontWeight: FontWeight.w500),
               ),
               Text(
-                '${totalTask - doneTask} Out of ${totalTask} Done',
+                '${totalTask - totalDoneTask} Out of ${totalTask} Done',
                 style: Theme.of(
                   context,
                 ).textTheme.labelMedium!.copyWith(fontSize: 14.sp),

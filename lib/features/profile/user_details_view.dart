@@ -93,7 +93,7 @@ class _UserDetailsViewState extends State<UserDetailsView> {
                       newUsernameController.value.text,
                     );
                     await PreferencesManager().setString(
-                      'motivationQuote',
+                      StorageKey.motivationQuote,
                       motivationQuoteController.value.text,
                     );
 

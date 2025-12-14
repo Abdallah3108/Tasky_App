@@ -34,9 +34,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     setState(() {
       username = PreferencesManager().getString(StorageKey.username) ?? '';
       motivationQuote =
-          PreferencesManager().getString('motivationQuote') ??
+          PreferencesManager().getString(StorageKey.motivationQuote) ??
           'One task at a time. One step closer.';
-      userImagePath = PreferencesManager().getString('user_image');
+      userImagePath = PreferencesManager().getString(StorageKey.userImage);
       isLoading = false;
     });
   }
@@ -183,7 +183,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ListTile(
                 onTap: () async {
                   PreferencesManager().remove(StorageKey.username);
-                  PreferencesManager().remove('motivationQuote');
+                  PreferencesManager().remove(StorageKey.motivationQuote);
                   PreferencesManager().remove('tasks');
 
                   Navigator.pushAndRemoveUntil(
@@ -279,6 +279,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void _saveImage(XFile file) async {
     final appDir = await getApplicationSupportDirectory();
     final newFile = await File(file.path).copy('${appDir.path}/${file.name}');
-    PreferencesManager().setString('user_image', newFile.path);
+    PreferencesManager().setString(StorageKey.userImage, newFile.path);
   }
 }
