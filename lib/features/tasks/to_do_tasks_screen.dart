@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../core/constants/storage_key.dart';
 import '../../core/services/preferences_manager.dart';
 import '../../core/shared_components/task_list_widget.dart';
 import '../../models/task_model.dart';
@@ -25,7 +26,7 @@ class _ToDoTasksScreenState extends State<ToDoTasksScreen> {
   }
 
   void _loadTasks() async {
-    final finalTask = PreferencesManager().getString('tasks');
+    final finalTask = PreferencesManager().getString(StorageKey.tasks);
     if (finalTask != null) {
       final decoded = jsonDecode(finalTask);
 
@@ -48,7 +49,7 @@ class _ToDoTasksScreenState extends State<ToDoTasksScreen> {
   _deleteTask(int? id) async {
     List<TaskModel> tasks = [];
     if (id == null) return;
-    final finalTask = await PreferencesManager().getString('tasks');
+    final finalTask = await PreferencesManager().getString(StorageKey.tasks);
     if (finalTask != null) {
       final decoded = jsonDecode(finalTask);
 

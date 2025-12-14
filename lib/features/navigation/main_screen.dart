@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:taskyapp2/core/services/preferences_manager.dart';
 import 'package:taskyapp2/features/tasks/to_do_tasks_screen.dart';
 
+import '../../core/constants/storage_key.dart';
 import '../../core/utils/app_colors.dart';
 import '../../models/task_model.dart';
 import '../home/home_view.dart';
@@ -29,7 +30,7 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   void _loadTasks() async {
-    final saved = PreferencesManager().getString('tasks');
+    final saved = PreferencesManager().getString(StorageKey.tasks);
 
     if (saved != null) {
       final decoded = jsonDecode(saved);
@@ -50,7 +51,7 @@ class _MainScreenState extends State<MainScreen> {
     });
 
     PreferencesManager().setString(
-      'tasks',
+      StorageKey.tasks,
       jsonEncode(tasks.map((e) => e.toJson()).toList()),
     );
   }

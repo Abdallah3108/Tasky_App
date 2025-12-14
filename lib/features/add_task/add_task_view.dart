@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:taskyapp2/core/constants/storage_key.dart';
 import 'package:taskyapp2/models/task_model.dart';
 
 import '../../core/services/preferences_manager.dart';
@@ -101,7 +102,9 @@ class _AddTaskViewState extends State<AddTaskView> {
                 onPressed: () async {
                   if (_formKey.currentState!.validate()) {
                     // save data at {SharedPrefrence}
-                    final taskJson = PreferencesManager().getString('tasks');
+                    final taskJson = PreferencesManager().getString(
+                      StorageKey.tasks,
+                    );
                     List<dynamic> listTasks =
                         []; //--> List<Map<String,dynamic>>
                     if (taskJson != null) {
@@ -118,11 +121,16 @@ class _AddTaskViewState extends State<AddTaskView> {
                     listTasks.add(model.toJson());
 
                     final taskEncode = jsonEncode(listTasks);
-                    await PreferencesManager().setString('tasks', taskEncode);
+                    await PreferencesManager().setString(
+                      StorageKey.tasks,
+                      taskEncode,
+                    );
 
                     // pref.setString('tasks', jsonEncode(listTasks));
 
-                    final finalTask = PreferencesManager().getString('tasks');
+                    final finalTask = PreferencesManager().getString(
+                      StorageKey.tasks,
+                    );
                     final taskAfterDecode =
                         jsonDecode(finalTask ?? "[]") as List<dynamic>;
 

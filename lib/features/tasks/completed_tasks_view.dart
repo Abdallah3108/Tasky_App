@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../core/constants/storage_key.dart';
 import '../../core/services/preferences_manager.dart';
 import '../../core/shared_components/task_list_widget.dart';
 import '../../models/task_model.dart';
@@ -24,7 +25,7 @@ class _CompletedTasksViewState extends State<CompletedTasksView> {
   }
 
   void _loadTasks() async {
-    final finalTask = PreferencesManager().getString('tasks');
+    final finalTask = PreferencesManager().getString(StorageKey.tasks);
     if (finalTask != null) {
       final decoded = jsonDecode(finalTask);
 
@@ -49,7 +50,7 @@ class _CompletedTasksViewState extends State<CompletedTasksView> {
   _deleteTask(int? id) async {
     List<TaskModel> tasks = [];
     if (id == null) return;
-    final finalTask = await PreferencesManager().getString('tasks');
+    final finalTask = await PreferencesManager().getString(StorageKey.tasks);
     if (finalTask != null) {
       final decoded = jsonDecode(finalTask);
 
@@ -70,7 +71,7 @@ class _CompletedTasksViewState extends State<CompletedTasksView> {
         completeTasks.removeWhere((task) => task.id == id);
       });
       final updatedTask = tasks.map((e) => e.toJson()).toList();
-      PreferencesManager().setString('tasks', jsonEncode(updatedTask));
+      PreferencesManager().setString(StorageKey.tasks, jsonEncode(updatedTask));
     }
   }
 
