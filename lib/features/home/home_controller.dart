@@ -21,11 +21,11 @@ class HomeController with ChangeNotifier {
   double percentage = 0;
 
   init() {
-    loadUserName();
+    loadUserData();
     loadTasks();
   }
 
-  void loadUserName() async {
+  void loadUserData() async {
     username = PreferencesManager().getString(StorageKey.username);
     userImagePath = PreferencesManager().getString(StorageKey.userImage);
 

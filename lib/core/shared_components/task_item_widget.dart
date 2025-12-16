@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 import 'package:taskyapp2/core/services/preferences_manager.dart';
 import 'package:taskyapp2/core/theme/theme_controller.dart';
 import 'package:taskyapp2/models/task_model.dart';
@@ -28,97 +29,97 @@ class TaskItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.center,
-      width: double.infinity,
-      height: 56.h,
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color:
-              ThemeController.isLight()
-                  ? Color(0xffe5ede9)
-                  : Colors.transparent,
-        ),
-      ),
-      child: Row(
-        children: [
-          CustomCheckBox(
-            value: model.isDone,
-            onChanged: (bool? value) async {
-              onChanged(value);
-            },
-          ),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  model.taskName,
-                  style:
-                      model.isDone
-                          ? Theme.of(context).textTheme.titleLarge!.copyWith(
-                            fontWeight: FontWeight.w600,
-                          )
-                          : Theme.of(context).textTheme.titleMedium!.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                ),
-                if (model.taskDescription.isNotEmpty)
-                  Text(
-                    model.taskDescription,
-                    style:
-                        model.isDone
-                            ? Theme.of(
-                              context,
-                            ).textTheme.titleLarge!.copyWith(fontSize: 14.sp)
-                            : Theme.of(
-                              context,
-                            ).textTheme.titleMedium!.copyWith(fontSize: 14.sp),
-                    maxLines: 1,
-                  ),
-              ],
-            ),
-          ),
-          PopupMenuButton(
-            icon: Icon(
-              Icons.more_vert,
+    return Consumer(
+      builder: (BuildContext context, value, Widget? child) {
+        return Container(
+          alignment: Alignment.center,
+          width: double.infinity,
+          height: 56.h,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.primaryContainer,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
               color:
-                  model.isDone
-                      ? AppColors.isDoneColor
-                      : Theme.of(context).iconTheme.color,
+                  ThemeController.isLight()
+                      ? Color(0xffe5ede9)
+                      : Colors.transparent,
             ),
-            onSelected: (value) async {
-              switch (value) {
-                case TaskItemActionsEnum.markTaskAsDone:
-                  onChanged(!model.isDone);
-
-                case TaskItemActionsEnum.edit:
-                  final result = await _ShowBottomSheet(context, model);
-                  if (result == true) {
-                    onEdit();
-                  }
-
-                case TaskItemActionsEnum.delete:
-                  await _showAlertDialog(context);
-              }
-            },
-            itemBuilder:
-                (BuildContext context) =>
-                    TaskItemActionsEnum.values.map((e) {
-                      return PopupMenuItem<TaskItemActionsEnum>(
-                        value: e,
-                        child: Text(e.name),
-                      );
-                    }).toList(),
           ),
-        ],
-      ),
+          child: Row(
+            children: [
+              CustomCheckBox(
+                value: model.isDone,
+                onChanged: (bool? value) async {
+                  onChanged(value);
+                },
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      model.taskName,
+                      style:
+                          model.isDone
+                              ? Theme.of(context).textTheme.titleLarge!
+                                  .copyWith(fontWeight: FontWeight.w600)
+                              : Theme.of(context).textTheme.titleMedium!
+                                  .copyWith(fontWeight: FontWeight.w600),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
+                    if (model.taskDescription.isNotEmpty)
+                      Text(
+                        model.taskDescription,
+                        style:
+                            model.isDone
+                                ? Theme.of(context).textTheme.titleLarge!
+                                    .copyWith(fontSize: 14.sp)
+                                : Theme.of(context).textTheme.titleMedium!
+                                    .copyWith(fontSize: 14.sp),
+                        maxLines: 1,
+                      ),
+                  ],
+                ),
+              ),
+              PopupMenuButton(
+                icon: Icon(
+                  Icons.more_vert,
+                  color:
+                      model.isDone
+                          ? AppColors.isDoneColor
+                          : Theme.of(context).iconTheme.color,
+                ),
+                onSelected: (value) async {
+                  switch (value) {
+                    case TaskItemActionsEnum.markTaskAsDone:
+                      onChanged(!model.isDone);
+
+                    case TaskItemActionsEnum.edit:
+                      final result = await _ShowBottomSheet(context, model);
+                      if (result == true) {
+                        onEdit();
+                      }
+
+                    case TaskItemActionsEnum.delete:
+                      await _showAlertDialog(context);
+                  }
+                },
+                itemBuilder:
+                    (BuildContext context) =>
+                        TaskItemActionsEnum.values.map((e) {
+                          return PopupMenuItem<TaskItemActionsEnum>(
+                            value: e,
+                            child: Text(e.name),
+                          );
+                        }).toList(),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -241,49 +242,6 @@ class TaskItemWidget extends StatelessWidget {
                           );
                           Navigator.of(context).pop(true);
                         }
-                        // if (_key.currentState!.validate()) {
-                        //   // save data at {SharedPrefrence}
-                        //   final taskJson = PreferencesManager()
-                        //       .getString('tasks');
-                        //   List<dynamic> listTasks =
-                        //       []; //--> List<Map<String,dynamic>>
-                        //   if (taskJson != null) {
-                        //     listTasks = jsonDecode(taskJson);
-                        //   }
-                        //
-                        //   TaskModel model = TaskModel(
-                        //     id: listTasks.length + 1,
-                        //     taskName: taskNameController.text,
-                        //     taskDescription:
-                        //         taskDescriptionController.text,
-                        //     isHighPriority: isHighPriority,
-                        //   );
-                        //
-                        //   listTasks.add(model.toJson());
-                        //
-                        //   final taskEncode = jsonEncode(listTasks);
-                        //   await PreferencesManager().setString(
-                        //     'tasks',
-                        //     taskEncode,
-                        //   );
-                        //
-                        //   // pref.setString('tasks', jsonEncode(listTasks));
-                        //
-                        //   final finalTask = PreferencesManager()
-                        //       .getString('tasks');
-                        //   final taskAfterDecode =
-                        //       jsonDecode(finalTask ?? "[]")
-                        //           as List<dynamic>;
-                        //
-                        //   Navigator.pushReplacement(
-                        //     context,
-                        //     MaterialPageRoute(
-                        //       builder: (BuildContext context) {
-                        //         return MainScreen();
-                        //       },
-                        //     ),
-                        //   );
-                        // }
                       },
                     ),
                   ],
