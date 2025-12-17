@@ -1,10 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
-import 'package:taskyapp2/models/task_model.dart';
 
 import '../../core/constants/storage_key.dart';
 import '../../core/services/preferences_manager.dart';
+import '../../models/task_model.dart';
 
 class HomeController with ChangeNotifier {
   HomeController() {
