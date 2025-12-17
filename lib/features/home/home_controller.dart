@@ -63,7 +63,7 @@ class HomeController with ChangeNotifier {
     calculatePercentage();
 
     final updatedTask = tasks.map((e) => e.toJson()).toList();
-    PreferencesManager().setString('tasks', jsonEncode(updatedTask));
+    PreferencesManager().setString(StorageKey.tasks, jsonEncode(updatedTask));
     notifyListeners();
   }
 
@@ -74,7 +74,7 @@ class HomeController with ChangeNotifier {
     calculatePercentage();
 
     final updatedTask = tasks.map((e) => e.toJson()).toList();
-    PreferencesManager().setString('tasks', jsonEncode(updatedTask));
+    PreferencesManager().setString(StorageKey.tasks, jsonEncode(updatedTask));
     notifyListeners();
   }
 }
